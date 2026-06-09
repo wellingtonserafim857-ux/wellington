@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wellington Serafim | Fotógrafo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --red: #C8102E; --red-dark: #9B0C23;
+      --black: #0A0A0A; --charcoal: #141414;
+      --dark-gray: #1E1E1E; --mid-gray: #2C2C2C;
+      --text-muted: #888; --text-light: #CCC; --white: #F5F5F5;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--black); color: var(--white); overflow-x: hidden; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 48px;
+      background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+      transition: background 0.3s;
+    }
+    nav.scrolled { background: rgba(10,10,10,0.97); border-bottom: 1px solid #222; }
+    .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .nav-logo-icon {
+      width: 38px; height: 38px; background: var(--red); border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: #fff;
+    }
+    .nav-logo-text { font-size: 14px; font-weight: 500; color: var(--white); line-height: 1.3; }
+    .nav-logo-text span { display: block; color: var(--text-muted); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a { color: var(--text-light); font-size: 13px; text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--red); }
+    .nav-cta {
+      background: var(--red); color: #fff; padding: 10px 24px; border-radius: 4px;
+      font-size: 13px; font-weight: 500; text-decoration: none; transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--red-dark); }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; padding: 120px 48px 80px; gap: 60px; position: relative; overflow: hidden;
+    }
+    .hero-bg-lines {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image: linear-gradient(rgba(200,16,46,0.04) 1px,transparent 1px), linear-gradient(90deg,rgba(200,16,46,0.04) 1px,transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-left { position: relative; z-index: 2; }
+    .hero-eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 28px; }
+    .hero-eyebrow-line { width: 32px; height: 1px; background: var(--red); }
+    .hero-eyebrow span { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--red); font-weight: 500; }
+    .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(42px,5vw,68px); line-height: 1.1; color: var(--white); margin-bottom: 12px; }
+    .hero-title em { font-style: italic; color: var(--red); }
+    .hero-subtitle { font-family: 'Playfair Display', serif; font-size: clamp(22px,2.5vw,34px); color: var(--text-muted); margin-bottom: 28px; }
+    .hero-desc { font-size: 15px; line-height: 1.8; color: var(--text-light); max-width: 440px; margin-bottom: 44px; }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--red); color: #fff; padding: 14px 32px; border-radius: 4px;
+      font-size: 14px; font-weight: 500; text-decoration: none; transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--red-dark); transform: translateY(-1px); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid #333; color: var(--text-light); padding: 14px 32px; border-radius: 4px;
+      font-size: 14px; text-decoration: none; transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--red); color: var(--white); }
+    .hero-right { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .hero-img-card { border-radius: 8px; overflow: hidden; background: var(--mid-gray); aspect-ratio: 3/4; position: relative; }
+    .hero-img-card:first-child { margin-top: 40px; }
+    .hero-img-card img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+    .hero-tag {
+      position: absolute; bottom: 12px; left: 12px;
+      background: rgba(10,10,10,0.85); backdrop-filter: blur(8px);
+      border: 1px solid #333; border-radius: 4px;
+      padding: 6px 12px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-light);
+    }
+
+    /* STATS */
+    .stats-bar { display: flex; justify-content: center; border-top: 1px solid #1a1a1a; border-bottom: 1px solid #1a1a1a; background: var(--charcoal); }
+    .stat-item { flex: 1; max-width: 220px; padding: 36px 24px; text-align: center; border-right: 1px solid #1a1a1a; }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 40px; font-weight: 700; color: var(--red); line-height: 1; margin-bottom: 6px; }
+    .stat-label { font-size: 12px; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; }
+
+    /* SECTION */
+    .section-header { text-align: center; margin-bottom: 60px; }
+    .section-eyebrow { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .section-eyebrow-line { width: 24px; height: 1px; background: var(--red); }
+    .section-eyebrow span { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--red); }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(32px,4vw,48px); color: var(--white); margin-bottom: 16px; }
+    .section-desc { font-size: 15px; color: var(--text-muted); max-width: 520px; margin: 0 auto; line-height: 1.7; }
+
+    /* SERVIÇOS */
+    #servicos { padding: 100px 48px; }
+    .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; max-width: 1100px; margin: 0 auto; }
+    .service-card { background: var(--charcoal); padding: 56px 48px; position: relative; overflow: hidden; transition: background 0.3s; }
+    .service-card:hover { background: var(--dark-gray); }
+    .service-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 0; background: var(--red); transition: height 0.4s ease; }
+    .service-card:hover::before { height: 100%; }
+    .service-num { font-size: 64px; font-weight: 700; color: #1a1a1a; line-height: 1; font-family: 'Playfair Display', serif; margin-bottom: 8px; }
+    .service-icon { font-size: 32px; margin-bottom: 20px; }
+    .service-name { font-family: 'Playfair Display', serif; font-size: 26px; color: var(--white); margin-bottom: 14px; }
+    .service-desc { font-size: 14px; color: var(--text-muted); line-height: 1.8; margin-bottom: 28px; }
+    .service-features { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .service-features li { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-light); }
+    .service-features li::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--red); flex-shrink: 0; }
+
+    /* PORTFOLIO */
+    #portfolio { padding: 100px 48px; background: var(--charcoal); }
+    .portfolio-filter { display: flex; justify-content: center; gap: 8px; margin-bottom: 48px; flex-wrap: wrap; }
+    .filter-btn {
+      background: none; border: 1px solid #2a2a2a; color: var(--text-muted);
+      padding: 8px 20px; border-radius: 100px; font-size: 13px;
+      cursor: pointer; transition: all 0.2s; font-family: 'Inter', sans-serif;
+    }
+    .filter-btn:hover, .filter-btn.active { background: var(--red); border-color: var(--red); color: #fff; }
+    .portfolio-grid { display: grid; grid-template-columns: repeat(3,1fr); grid-auto-rows: 280px; gap: 4px; max-width: 1100px; margin: 0 auto; }
+    .portfolio-item { position: relative; overflow: hidden; background: var(--mid-gray); }
+    .portfolio-item.wide { grid-column: span 2; }
+    .portfolio-item.tall { grid-row: span 2; }
+    .portfolio-item img { width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: transform 0.5s; }
+    .portfolio-item:hover img { transform: scale(1.05); }
+    .portfolio-item-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,10,10,0.8) 0%, transparent 60%);
+      opacity: 0; transition: opacity 0.3s;
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 24px;
+    }
+    .portfolio-item:hover .portfolio-item-overlay { opacity: 1; }
+    .portfolio-item-tag { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--red); margin-bottom: 4px; }
+    .portfolio-item-title { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--white); }
+
+    /* PROCESSO */
+    #processo { padding: 100px 48px; background: var(--charcoal); }
+    .processo-steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; max-width: 1100px; margin: 0 auto; position: relative; }
+    .processo-steps::after { content: ''; position: absolute; top: 32px; left: 12%; right: 12%; height: 1px; background: linear-gradient(to right,transparent,var(--red),transparent); }
+    .step { padding: 0 24px; text-align: center; position: relative; z-index: 2; }
+    .step-circle { width: 64px; height: 64px; border-radius: 50%; background: var(--black); border: 2px solid var(--red); display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; font-family: 'Playfair Display', serif; font-size: 22px; color: var(--red); font-weight: 700; }
+    .step-title { font-size: 16px; font-weight: 600; color: var(--white); margin-bottom: 10px; }
+    .step-desc { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+
+    /* DEPOIMENTOS */
+    #depoimentos { padding: 100px 48px; }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; max-width: 1100px; margin: 0 auto; }
+    .testimonial-card { background: var(--charcoal); padding: 36px 32px; border-radius: 8px; border: 1px solid #1e1e1e; }
+    .testimonial-quote { font-size: 48px; color: var(--red); font-family: 'Playfair Display', serif; line-height: 0.8; margin-bottom: 16px; }
+    .testimonial-text { font-size: 14px; color: var(--text-light); line-height: 1.8; margin-bottom: 24px; font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .testimonial-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--mid-gray); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; color: var(--red); flex-shrink: 0; }
+    .testimonial-name { font-size: 14px; font-weight: 500; color: var(--white); }
+    .testimonial-role { font-size: 12px; color: var(--text-muted); }
+    .testimonial-stars { color: var(--red); font-size: 12px; letter-spacing: 2px; margin-bottom: 6px; }
+
+    /* CONTATO */
+    #contato { padding: 100px 48px; }
+    .contact-wrapper { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+    .contact-left h2 { font-family: 'Playfair Display', serif; font-size: 40px; color: var(--white); margin-bottom: 16px; line-height: 1.2; }
+    .contact-left p { font-size: 15px; color: var(--text-muted); line-height: 1.8; margin-bottom: 40px; }
+    .contact-channels { display: flex; flex-direction: column; gap: 16px; }
+    .contact-channel { display: flex; align-items: center; gap: 16px; padding: 18px 24px; background: var(--charcoal); border: 1px solid #1e1e1e; border-radius: 8px; text-decoration: none; transition: border-color 0.2s, background 0.2s; }
+    .contact-channel:hover { border-color: var(--red); background: var(--dark-gray); }
+    .contact-channel-icon { width: 44px; height: 44px; background: rgba(200,16,46,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+    .contact-channel-name { font-size: 13px; color: var(--text-muted); margin-bottom: 2px; }
+    .contact-channel-value { font-size: 15px; color: var(--white); font-weight: 500; }
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); }
+    .form-group input, .form-group select, .form-group textarea { background: var(--charcoal); border: 1px solid #2a2a2a; border-radius: 4px; padding: 14px 16px; color: var(--white); font-size: 14px; font-family: 'Inter', sans-serif; transition: border-color 0.2s; outline: none; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--red); }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-group select option { background: var(--charcoal); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-submit { background: var(--red); color: #fff; border: none; padding: 16px 32px; border-radius: 4px; font-size: 14px; font-weight: 600; font-family: 'Inter', sans-serif; cursor: pointer; transition: background 0.2s, transform 0.15s; }
+    .form-submit:hover { background: var(--red-dark); transform: translateY(-1px); }
+
+    /* FOOTER */
+    footer { background: var(--charcoal); border-top: 1px solid #1a1a1a; padding: 60px 48px 32px; }
+    .footer-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 48px; flex-wrap: wrap; gap: 40px; }
+    .footer-brand-name { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--white); margin-bottom: 12px; }
+    .footer-brand-desc { font-size: 13px; color: var(--text-muted); line-height: 1.7; max-width: 300px; }
+    .footer-social { display: flex; gap: 12px; margin-top: 16px; }
+    .social-link { width: 40px; height: 40px; border-radius: 8px; background: var(--mid-gray); display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 16px; transition: background 0.2s; }
+    .social-link:hover { background: var(--red); }
+    .footer-links h4 { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 16px; }
+    .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { font-size: 14px; color: var(--text-light); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--red); }
+    .footer-bottom { border-top: 1px solid #1a1a1a; padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-bottom p { font-size: 13px; color: var(--text-muted); }
+
+    /* WHATSAPP */
+    .whatsapp-float { position: fixed; bottom: 28px; right: 28px; z-index: 999; width: 56px; height: 56px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(37,211,102,0.4); text-decoration: none; font-size: 26px; animation: float 3s ease-in-out infinite; }
+    .whatsapp-float:hover { animation: none; transform: scale(1.1); }
+    @keyframes float { 0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)} }
+
+    /* MOBILE */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      #hero { grid-template-columns: 1fr; padding: 100px 24px 60px; gap: 40px; }
+      .hero-right { grid-template-columns: 1fr 1fr; }
+      .stats-bar { flex-wrap: wrap; }
+      .stat-item { flex: 0 0 50%; border-right: none; border-bottom: 1px solid #1a1a1a; }
+      #servicos, #portfolio, #depoimentos, #processo, #contato { padding: 70px 24px; }
+      .services-grid, .contact-wrapper { grid-template-columns: 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr 1fr; }
+      .portfolio-item.wide { grid-column: span 1; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .processo-steps { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .processo-steps::after { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { padding: 48px 24px 24px; }
+      .footer-top { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">WS</div>
+    <div class="nav-logo-text">Wellington Serafim <span>Fotógrafo</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#portfolio">Portfólio</a></li>
+    <li><a href="#processo">Como funciona</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+  </ul>
+  <a href="https://wa.me/5585994257712" target="_blank" class="nav-cta">Solicitar orçamento</a>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg-lines"></div>
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span>Canindé &amp; Região · Agenda 2026 aberta</span>
+    </div>
+    <h1 class="hero-title">Transformo momentos<br>em <em>memórias</em><br>inesquecíveis</h1>
+    <p class="hero-subtitle">Casamentos &amp; Ensaios Corporativos</p>
+    <p class="hero-desc">Fotografia que captura a essência de cada momento — do abraço do altar ao profissionalismo que sua marca precisa transmitir.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/5585994257712" target="_blank" class="btn-primary">💬 Solicitar orçamento</a>
+      <a href="#portfolio" class="btn-ghost">Ver portfólio →</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-card">
+      <img src="foto-casal-pose.jpg" alt="Casamento" />
+      <div class="hero-tag">Casamentos</div>
+    </div>
+    <div class="hero-img-card">
+      <img src="foto-corporativo-1.jpg" alt="Ensaio Corporativo" />
+      <div class="hero-tag">Corporativo</div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stat-item"><div class="stat-num">200+</div><div class="stat-label">Casamentos realizados</div></div>
+  <div class="stat-item"><div class="stat-num">500+</div><div class="stat-label">Ensaios corporativos</div></div>
+  <div class="stat-item"><div class="stat-num">73k</div><div class="stat-label">Visualizações / mês</div></div>
+  <div class="stat-item"><div class="stat-num">5★</div><div class="stat-label">Avaliação dos clientes</div></div>
+</div>
+
+<section id="servicos">
+  <div class="section-header">
+    <div class="section-eyebrow"><div class="section-eyebrow-line"></div><span>O que faço</span><div class="section-eyebrow-line"></div></div>
+    <h2 class="section-title">Especialidades</h2>
+    <p class="section-desc">Dois universos distintos, um único nível de excelência.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-icon">💍</div>
+      <h3 class="service-name">Fotografia de Casamento</h3>
+      <p class="service-desc">Cada detalhe do seu grande dia merece ser eternizado com emoção e arte. Desde o making of até a festa, registro cada instante com sensibilidade e técnica.</p>
+      <ul class="service-features">
+        <li>Cobertura completa do evento</li>
+        <li>Making of da noiva e do noivo</li>
+        <li>Cerimônia e recepção</li>
+        <li>Edição profissional das fotos</li>
+        <li>Entrega em galeria digital</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-icon">🏢</div>
+      <h3 class="service-name">Ensaio Corporativo</h3>
+      <p class="service-desc">Sua imagem profissional comunica antes mesmo de você falar. Fotos para LinkedIn, site e materiais de marketing que transmitem credibilidade.</p>
+      <ul class="service-features">
+        <li>Fotos de perfil profissional</li>
+        <li>Ensaio de equipe empresarial</li>
+        <li>Imagens para LinkedIn e site</li>
+        <li>Sessão em estúdio ou externa</li>
+        <li>Entrega em até 7 dias úteis</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <div class="section-header">
+    <div class="section-eyebrow"><div class="section-eyebrow-line"></div><span>Portfólio</span><div class="section-eyebrow-line"></div></div>
+    <h2 class="section-title">Trabalhos recentes</h2>
+    <p class="section-desc">Uma amostra do que já criamos juntos.</p>
+  </div>
+  <div class="portfolio-filter">
+    <button class="filter-btn active">Todos</button>
+    <button class="filter-btn">Casamentos</button>
+    <button class="filter-btn">Corporativo</button>
+  </div>
+  <div class="portfolio-grid">
+    <div class="portfolio-item wide">
+      <img src="foto-casamento-altar.jpg" alt="Cerimônia" />
+      <div class="portfolio-item-overlay">
+        <div class="portfolio-item-tag">Casamento</div>
+        <div class="portfolio-item-title">Cerimônia &amp; Altar</div>
+      </div>
+    </div>
+    <div class="portfolio-item tall">
+      <img src="foto-corporativo-2.jpg" alt="Ensaio corporativo" />
+      <div class="portfolio-item-overlay">
+        <div class="portfolio-item-tag">Corporativo</div>
+        <div class="portfolio-item-title">Ensaio Executivo</div>
+      </div>
+    </div>
+    <div class="portfolio-item">
+      <img src="foto-beijo-altar.jpg" alt="Beijo" />
+      <div class="portfolio-item-overlay">
+        <div class="portfolio-item-tag">Casamento</div>
+        <div class="portfolio-item-title">O Grande Beijo</div>
+      </div>
+    </div>
+    <div class="portfolio-item">
+      <img src="foto-corporativo-1.jpg" alt="Foto corporativa" />
+      <div class="portfolio-item-overlay">
+        <div class="portfolio-item-tag">Corporativo</div>
+        <div class="portfolio-item-title">Foto de Perfil Pro</div>
+      </div>
+    </div>
+    <div class="portfolio-item">
+      <img src="foto-noiva-carro.jpg" alt="Noiva" />
+      <div class="portfolio-item-overlay">
+        <div class="portfolio-item-tag">Casamento</div>
+        <div class="portfolio-item-title">Making Of da Noiva</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="processo">
+  <div class="section-header">
+    <div class="section-eyebrow"><div class="section-eyebrow-line"></div><span>Como funciona</span><div class="section-eyebrow-line"></div></div>
+    <h2 class="section-title">Do primeiro contato<br>às suas fotos</h2>
+  </div>
+  <div class="processo-steps">
+    <div class="step"><div class="step-circle">1</div><div class="step-title">Conversa inicial</div><div class="step-desc">Você me conta sobre o seu evento ou necessidade pelo WhatsApp. Sem compromisso.</div></div>
+    <div class="step"><div class="step-circle">2</div><div class="step-title">Orçamento</div><div class="step-desc">Elaboro uma proposta personalizada com pacote, data e valor conforme sua necessidade.</div></div>
+    <div class="step"><div class="step-circle">3</div><div class="step-title">Sessão fotográfica</div><div class="step-desc">No dia combinado, realizo o trabalho com atenção a cada detalhe e momento.</div></div>
+    <div class="step"><div class="step-circle">4</div><div class="step-title">Entrega das fotos</div><div class="step-desc">Fotos editadas entregues em galeria digital privada com alta resolução.</div></div>
+  </div>
+</section>
+
+<section id="depoimentos">
+  <div class="section-header">
+    <div class="section-eyebrow"><div class="section-eyebrow-line"></div><span>Depoimentos</span><div class="section-eyebrow-line"></div></div>
+    <h2 class="section-title">O que dizem os clientes</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="testimonial-quote">"</div>
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">Wellington capturou cada emoção do nosso casamento com uma sensibilidade incrível. As fotos superaram todas as nossas expectativas!</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">A</div>
+        <div><div class="testimonial-name">Ana &amp; Carlos</div><div class="testimonial-role">Casamento · Canindé, CE</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-quote">"</div>
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">As fotos do ensaio corporativo transformaram minha presença no LinkedIn. Profissionalismo do início ao fim, entrega no prazo e resultado impecável.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">M</div>
+        <div><div class="testimonial-name">Marcela Oliveira</div><div class="testimonial-role">Ensaio corporativo · Advogada</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-quote">"</div>
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">Recomendo demais o Wellington! Fotografou o casamento da minha filha e ficou perfeito. Ele tem um olhar artístico único e muita atenção aos detalhes.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">R</div>
+        <div><div class="testimonial-name">Regina Sousa</div><div class="testimonial-role">Mãe da noiva · Fortaleza, CE</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="contact-wrapper">
+    <div class="contact-left">
+      <h2>Vamos criar algo<br><em style="font-style:italic;color:var(--red)">inesquecível</em><br>juntos?</h2>
+      <p>Agenda 2026 aberta. Entre em contato pelo WhatsApp ou preencha o formulário e responderei em até 24h.</p>
+      <div class="contact-channels">
+        <a href="https://wa.me/5585994257712" target="_blank" class="contact-channel">
+          <div class="contact-channel-icon">💬</div>
+          <div><div class="contact-channel-name">WhatsApp</div><div class="contact-channel-value">(85) 99425-7712</div></div>
+          <span style="color:var(--text-muted);font-size:18px;margin-left:auto">→</span>
+        </a>
+        <a href="https://instagram.com/owellingtonfotografo" target="_blank" class="contact-channel">
+          <div class="contact-channel-icon">📸</div>
+          <div><div class="contact-channel-name">Instagram</div><div class="contact-channel-value">@owellingtonfotografo</div></div>
+          <span style="color:var(--text-muted);font-size:18px;margin-left:auto">→</span>
+        </a>
+        <div class="contact-channel">
+          <div class="contact-channel-icon">📍</div>
+          <div><div class="contact-channel-name">Localização</div><div class="contact-channel-value">Canindé e região · CE</div></div>
+        </div>
+      </div>
+    </div>
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group"><label>Nome</label><input type="text" placeholder="Seu nome completo" required /></div>
+        <div class="form-group"><label>WhatsApp</label><input type="tel" placeholder="(85) 9 9999-9999" required /></div>
+      </div>
+      <div class="form-group">
+        <label>Tipo de serviço</label>
+        <select required>
+          <option value="">Selecione...</option>
+          <option>Fotografia de Casamento</option>
+          <option>Ensaio Corporativo</option>
+          <option>Outros</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Data do evento / ensaio</label><input type="date" /></div>
+      <div class="form-group"><label>Mensagem</label><textarea placeholder="Conte um pouco sobre o que você precisa..."></textarea></div>
+      <button type="submit" class="form-submit">Enviar mensagem via WhatsApp →</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-brand-name">Wellington Serafim</div>
+      <p class="footer-brand-desc">Fotógrafo especializado em casamentos e ensaios corporativos em Canindé e região, Ceará.</p>
+      <div class="footer-social">
+        <a href="https://instagram.com/owellingtonfotografo" target="_blank" class="social-link">📸</a>
+        <a href="https://wa.me/5585994257712" target="_blank" class="social-link">💬</a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <h4>Navegação</h4>
+      <ul>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#portfolio">Portfólio</a></li>
+        <li><a href="#processo">Como funciona</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Serviços</h4>
+      <ul>
+        <li><a href="#servicos">Fotografia de Casamento</a></li>
+        <li><a href="#servicos">Ensaio Corporativo</a></li>
+        <li><a href="https://wa.me/5585994257712" target="_blank">Solicitar orçamento</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Wellington Serafim Fotografia · Todos os direitos reservados</p>
+    <p>Feito com ❤ em Canindé, CE</p>
+  </div>
+</footer>
+
+<a href="https://wa.me/5585994257712" target="_blank" class="whatsapp-float">💬</a>
+
+<script>
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+  });
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+  function handleSubmit(e) {
+    e.preventDefault();
+    const f = e.target;
+    const nome = f.querySelector('input[type="text"]').value;
+    const tel = f.querySelector('input[type="tel"]').value;
+    const servico = f.querySelector('select').value;
+    const data = f.querySelector('input[type="date"]').value;
+    const msg = f.querySelector('textarea').value;
+    const text = encodeURIComponent(`Olá Wellington! Vim pelo seu site.\n\nNome: ${nome}\nWhatsApp: ${tel}\nServiço: ${servico}\nData: ${data}\nMensagem: ${msg}`);
+    window.open(`https://wa.me/5585994257712?text=${text}`, '_blank');
+  }
+</script>
+</body>
+</html>
